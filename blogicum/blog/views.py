@@ -1,13 +1,14 @@
 from django.contrib.auth import get_user_model
-from django.core.paginator import Paginator
-from django.shortcuts import get_object_or_404, render
-from django.utils.timezone import now
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import get_object_or_404, redirect, render
-from .forms import ProfileEditForm, PostForm, CommentForm
-from core.constants import POSTS_BY_PAGE
-from .models import Category, Post, Comment
+from django.core.paginator import Paginator
 from django.db.models import Count
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.timezone import now
+
+from core.constants import POSTS_BY_PAGE
+
+from .forms import CommentForm, PostForm, ProfileEditForm
+from .models import Category, Comment, Post
 
 User = get_user_model()
 
@@ -101,7 +102,6 @@ def create_post(request):
     return render(request, 'blog/create.html', {'form': form})
 
 
-
 @login_required
 def edit_profile(request):
     form = ProfileEditForm(request.POST or None, instance=request.user)
@@ -110,6 +110,7 @@ def edit_profile(request):
         return redirect('blog:profile', username=request.user.username)
 
     return render(request, 'blog/user.html', {'form': form})
+
 
 @login_required
 def edit_post(request, post_id):
@@ -128,6 +129,7 @@ def edit_post(request, post_id):
 
     return render(request, 'blog/create.html', {'form': form})
 
+
 @login_required
 def delete_post(request, post_id):
     post = get_object_or_404(Post, id=post_id)
@@ -141,6 +143,7 @@ def delete_post(request, post_id):
 
     context = {'form': form, 'post': post}
     return render(request, 'blog/create.html', context)
+
 
 @login_required
 def add_comment(request, post_id):

@@ -13,6 +13,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='post',
             name='image',
-            field=models.ImageField(blank=True, upload_to='posts_images', verbose_name='Изображение'),
+            field=models.ImageField(
+                blank=True, upload_to='posts_images', verbose_name='Изображение'),
         ),
     ]
